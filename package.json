@@ -1,5 +1,5 @@
 {
-  "name": "magpie-ccode",
+  "name": "@top728272-oss/magpie-ccode",
   "version": "0.1.0",
   "description": "magpie provider plugin: CCode accounts (free and pro) as ccode/<model>, multi-account, site-style rate limits, usage card",
   "type": "module",
@@ -31,6 +31,9 @@
     "url": "https://github.com/top728272-oss/magpie-ccode/issues"
   },
   "homepage": "https://github.com/top728272-oss/magpie-ccode#readme",
+  "publishConfig": {
+    "access": "public"
+  },
   "engines": {
     "node": ">=20"
   },
