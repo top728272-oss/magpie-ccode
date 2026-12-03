@@ -602,9 +602,22 @@ async function main() {
       Object.keys(models).length,
     );
     result.assert(
-      "free flag survives normalization",
-      models["glm-5.4-free"]?.description?.includes("Free pool") === true,
-      models["glm-5.4-free"]?.description,
+      "free plan models carry a tag",
+      models["glm-5.4-free"]?.tag === "free tier",
+      models["glm-5.4-free"]?.tag,
+    );
+    result.assert(
+      "paid models carry no free tag",
+      !models["glm-5.4"]?.tag,
+      models["glm-5.4"]?.tag,
+    );
+    result.assert(
+      "model cost comes from pricing",
+      models["claude-sonnet-5"]?.cost?.input === 3 &&
+        models["claude-sonnet-5"]?.cost?.output === 15 &&
+        models["claude-sonnet-5"]?.cost?.cache?.read === 0.3 &&
+        models["claude-sonnet-5"]?.cost?.cache?.write === 3.75,
+      JSON.stringify(models["claude-sonnet-5"]?.cost),
     );
     result.assert(
       "claude ids route to the anthropic sdk",

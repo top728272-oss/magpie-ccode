@@ -22,6 +22,7 @@
   `$10 - spend this month`, paid credits, top-ups, spend today/7d/30d, live rpm and slot windows,
   spend cap and key expiry.
 - Catalog from `GET /v1/models` with a 60 second cache, reasoning efforts exposed as variants,
+  per-model `cost` read from `pricing`, a `free tier` tag on the free-plan variants,
   `claude-*` routed to `@ai-sdk/anthropic`, and a 2026-12-03 snapshot fallback stamped with
   `magpie.fellBack`.
 - End-to-end harness against a local mock of `api.ccode.si` covering login, catalog, streaming,

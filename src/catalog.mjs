@@ -100,22 +100,9 @@ export function normalizeCatalog(payload) {
   return { models: dedupeModels(raw.map(normalizeModel).filter(Boolean)) };
 }
 
-function priceLabel(entry) {
-  const pricing = entry.pricing ?? {};
-  const input = toNumber(pricing.input, 0);
-  const output = toNumber(pricing.output, 0);
-  if (input <= 0 && output <= 0) return "";
-  return `in $${input}/1M, out $${output}/1M`;
-}
-
-export function describeModel(entry) {
-  const parts = [];
-  if (entry.free) parts.push("Free pool");
-  const price = priceLabel(entry);
-  if (price) parts.push(price);
-  const efforts = entry.reasoning?.efforts ?? [];
-  if (efforts.length > 0) parts.push(`effort: ${efforts.join("/")}`);
-  return parts.join(" | ");
+export function modelTag(entry) {
+  if (entry.free) return "free tier";
+  return "";
 }
 
 export function toMagpieModel(entry, base = {}) {
@@ -130,6 +117,7 @@ export function toMagpieModel(entry, base = {}) {
   const modalities = Array.isArray(entry.modalities)
     ? entry.modalities
     : ["text"];
+  const pricing = entry.pricing ?? {};
   const out = {
     ...base,
     id: entry.id,
@@ -138,6 +126,14 @@ export function toMagpieModel(entry, base = {}) {
     reasoning: Boolean(entry.reasoning?.supported),
     tool_call: true,
     modalities: { input: modalities },
+    cost: {
+      input: toNumber(pricing.input, 0),
+      output: toNumber(pricing.output, 0),
+      cache: {
+        read: toNumber(pricing.cacheRead, 0),
+        write: toNumber(pricing.cacheWrite, 0),
+      },
+    },
     capabilities: {
       reasoning: Boolean(entry.reasoning?.supported),
       toolcall: true,
@@ -152,8 +148,8 @@ export function toMagpieModel(entry, base = {}) {
       npm: entry.family === "anthropic" ? NPM_ANTHROPIC : NPM_OPENAI_COMPATIBLE,
     },
   };
-  const description = describeModel(entry);
-  if (description) out.description = description;
+  const tag = modelTag(entry);
+  if (tag) out.tag = tag;
   if (entry.reasoning?.supported) {
     const efforts = entry.reasoning.efforts ?? [];
     if (efforts.length > 0) {
