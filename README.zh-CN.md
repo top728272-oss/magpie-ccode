@@ -3,10 +3,10 @@
 一个 magpie provider 插件：把 **CCode**（`ccode.si`）账号以 `ccode/<model>` 的形式提供给所有
 agent。支持多账号、区分 free/pro、在客户端按官网免费通道的规则限流，并带一张用量卡片。
 
-> 状态：v0.1.0。41 项端到端检查在本地 `api.ccode.si` mock 上全部通过：流式对话、Anthropic
-> Messages、突发请求的等待与放行、429 退避、502 重试、401 拦截、多账号轮询、用量卡片。上游协议
-> 已于 2026-12-03 用真实免费密钥在线验证；本次构建环境没有该密钥，请用
-> `npm run probe -- --live` 对自己的账号做一次确认。
+> 状态：v0.1.0。44 项端到端检查在本地 `api.ccode.si` mock 上全部通过：流式对话、Anthropic
+> Messages、突发请求的等待与放行、429 退避、502 重试、401 拦截、多账号轮询、用量卡片。
+> 2026-12-03 已用真实免费密钥在线验证：经由 magpie 网关的真实补全、SSE 流式与 Anthropic
+> Messages 均正常，用量卡片读到账号自己的花费。
 
 ## 模型
 
@@ -26,6 +26,10 @@ agent。支持多账号、区分 free/pro、在客户端按官网免费通道的
 
 免费版是**可消费额度，不是模型白名单**：免费密钥可以调用任意模型，花费会记进 `/v1/usage`。
 插件保持所有模型可见，由服务端执行套餐判定。
+
+上游自己的 `free: true` 表示「免费套餐可以调用」，并不表示免费：`glm-5.4-free` 的定价与
+`glm-5.4` 完全相同。这些变体会带上 `free tier` 标记，而 magpie 的零成本 `free` 标记对它们
+一律为 false，因为每次调用都要从额度里扣钱。
 
 `claude-*` 走 `@ai-sdk/anthropic` 到 `POST /v1/messages`，其余走
 `@ai-sdk/openai-compatible` 到 `POST /v1/chat/completions`。

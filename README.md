@@ -4,11 +4,11 @@ A magpie provider plugin that exposes **CCode** (`ccode.si`) accounts to every a
 `ccode/<model>`: multiple accounts, free/pro aware, the site's free-channel rate limits enforced
 client-side, and a usage card.
 
-> Status: v0.1.0. 41 end-to-end checks green against a local mock of `api.ccode.si`: streaming
+> Status: v0.1.0. 44 end-to-end checks green against a local mock of `api.ccode.si`: streaming
 > chat, Anthropic Messages, burst hold/release, 429 backoff, 502 retry, 401 guard, multi-account
-> rotation and the usage card. The upstream protocol was verified live on 2026-12-03 with a
-> free-plan key; that key was not available in this build environment, so run
-> `npm run probe -- --live` to confirm against your own account.
+> rotation and the usage card. Verified live on 2026-12-03 with a free-plan key: real completions,
+> SSE streaming and Anthropic Messages through magpie's gateway, and the usage card reading the
+> account's own spend.
 
 ## Models
 
@@ -29,6 +29,10 @@ windows, output caps and pricing come from the live catalog.
 
 Free is a **spendable pool, not a model whitelist**: a free key can call any model and the spend
 lands in `/v1/usage`. The plugin keeps every model visible and lets the server enforce the plan.
+
+The vendor's own `free: true` marks a model the free plan serves, not a model that costs nothing:
+`glm-5.4-free` is priced exactly as `glm-5.4`. Those variants carry the `free tier` tag, while
+magpie's zero-cost `free` flag stays false on all of them, since every call spends the pool.
 
 `claude-*` ids are routed through `@ai-sdk/anthropic` to `POST /v1/messages`; everything else uses
 `@ai-sdk/openai-compatible` to `POST /v1/chat/completions`.
