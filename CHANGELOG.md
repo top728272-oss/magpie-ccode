@@ -2,6 +2,15 @@
 
 ## 0.1.0 - 2026-12-03
 
+### Security
+
+- Plugin options are read from the switches the manifest declares. `baseOrigin` and `dataDir` are
+  code-level seams only, so a config handed to the plugin cannot point the API key at another host
+  or move `accounts.json` somewhere it gets committed.
+- Upstream calls refuse redirects, and the loader pins every request to the configured origin
+  instead of trusting the incoming URL.
+- A failed credential write removes its temporary file instead of leaving a copy behind.
+
 ### Added
 
 - Provider `ccode` exposing `ccode/<model>` from `https://api.ccode.si/v1`, with the runtime

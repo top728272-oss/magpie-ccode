@@ -63,6 +63,8 @@ export const DEFAULT_OPTIONS = {
   debug: false,
 };
 
+export const USER_OPTION_KEYS = Object.freeze(Object.keys(DEFAULT_OPTIONS));
+
 export const FALLBACK_SNAPSHOT_DATE = "2026-12-03";
 export const FALLBACK_CONTEXT_TOKENS = 131072;
 export const FALLBACK_OUTPUT_TOKENS = 16384;

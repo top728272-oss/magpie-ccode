@@ -23,6 +23,7 @@ import {
   USAGE_DEFAULT_DAYS,
   USAGE_TTL_ERR_MS,
   USAGE_TTL_OK_MS,
+  USER_OPTION_KEYS,
   VERSION,
 } from "./src/constants.mjs";
 import { createLoader } from "./src/fetch.mjs";
@@ -44,15 +45,21 @@ function clampSeconds(value, fallback) {
 }
 
 export function resolveOptions(input, options) {
+  const user =
+    (input?.magpie?.options && typeof input.magpie.options === "object"
+      ? input.magpie.options
+      : null) ??
+    (input?.magpie?.option && typeof input.magpie.option === "object"
+      ? input.magpie.option
+      : {});
+  const picked = {};
+  for (const key of USER_OPTION_KEYS) {
+    if (user && key in user) picked[key] = user[key];
+  }
   const merged = {
     ...DEFAULT_OPTIONS,
+    ...picked,
     ...(options && typeof options === "object" ? options : {}),
-    ...(input?.magpie?.options && typeof input.magpie.options === "object"
-      ? input.magpie.options
-      : {}),
-    ...(input?.magpie?.option && typeof input.magpie.option === "object"
-      ? input.magpie.option
-      : {}),
   };
   return {
     ...merged,

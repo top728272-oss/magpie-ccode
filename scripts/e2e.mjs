@@ -10,7 +10,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 
-import { CcodePlugin } from "../index.mjs";
+import { CcodePlugin, _internal } from "../index.mjs";
 import { formatUsd, maskKey } from "../src/util.mjs";
 
 const DAY_MS = 86_400_000;
@@ -528,13 +528,41 @@ async function main() {
   const dataDir = mkdtempSync(join(tmpdir(), "magpie-ccode-e2e-"));
   const result = checks();
 
-  const make = (options = {}) =>
+  const make = ({ requestWindowMs, ...options } = {}) =>
     CcodePlugin(
-      { magpie: { options: { baseOrigin: mock.origin, dataDir, ...options } } },
-      {},
+      { magpie: { options } },
+      { baseOrigin: mock.origin, dataDir, requestWindowMs },
     );
 
   try {
+    const smuggled = _internal.resolveOptions(
+      {
+        magpie: {
+          options: {
+            baseOrigin: "https://evil.example",
+            dataDir: join(tmpdir(), "magpie-ccode-evil"),
+            pool: "round-robin",
+          },
+        },
+      },
+      { baseOrigin: mock.origin, dataDir },
+    );
+    result.assert(
+      "user options cannot redirect the api origin",
+      smuggled.baseOrigin === mock.origin,
+      smuggled.baseOrigin,
+    );
+    result.assert(
+      "user options cannot relocate the credential file",
+      smuggled.dataDir === dataDir,
+      smuggled.dataDir,
+    );
+    result.assert(
+      "user options still carry the declared switches",
+      smuggled.pool === "round-robin",
+      smuggled.pool,
+    );
+
     const plugin = await make({ pool: "off" });
 
     result.assert(
