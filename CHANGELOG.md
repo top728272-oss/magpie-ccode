@@ -20,7 +20,7 @@
   limiter.
 - Usage card merging `GET /v1/key` and `GET /v1/usage`: free pool derived as
   `$10 - spend this month`, paid credits, top-ups, spend today/7d/30d, live rpm and slot windows,
-  spend cap and key expiry.
+  spend cap and key expiry, and the remaining pool as the card's balance.
 - Catalog from `GET /v1/models` with a 60 second cache, reasoning efforts exposed as variants,
   per-model `cost` read from `pricing`, a `free tier` tag on the free-plan variants,
   `claude-*` routed to `@ai-sdk/anthropic`, and a 2026-12-03 snapshot fallback stamped with
