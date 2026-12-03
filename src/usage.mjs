@@ -259,7 +259,9 @@ export function buildUsage({
     freePoolUsd,
     known,
   });
-  if (Number.isFinite(pool.remaining)) usageCard.balance = pool.remaining;
+  if (Number.isFinite(pool.remaining)) {
+    usageCard.balance = formatUsd(pool.remaining);
+  }
   usageCard.windows.push(pool.window);
 
   const topup = toNumber(keyInfo?.topup?.remaining, 0);

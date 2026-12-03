@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 
 import { CcodePlugin } from "../index.mjs";
-import { maskKey } from "../src/util.mjs";
+import { formatUsd, maskKey } from "../src/util.mjs";
 
 const DAY_MS = 86_400_000;
 
@@ -844,9 +844,18 @@ async function main() {
       usageCard.user,
     );
     result.assert(
+      "balance is a string the host reads",
+      typeof usageCard.balance === "string" &&
+        usageCard.balance.startsWith("$"),
+      `${typeof usageCard.balance} ${usageCard.balance}`,
+    );
+    result.assert(
       "free pool subtracts the monthly spend",
-      Math.abs(usageCard.balance - expectedRemaining) < 1e-9,
-      `${usageCard.balance} vs ${expectedRemaining}`,
+      Math.abs(
+        Number(String(usageCard.balance).replace(/[^0-9.]/g, "")) -
+          expectedRemaining,
+      ) < 1e-4,
+      `${usageCard.balance} vs ${formatUsd(expectedRemaining)}`,
     );
     result.assert(
       "usage card exposes the rpm window",
