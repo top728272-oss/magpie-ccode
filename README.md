@@ -40,8 +40,8 @@ magpie's zero-cost `free` flag stays false on all of them, since every call spen
 ## Install
 
 ```bash
-magpie plugin add ./magpie-ccode     # a local folder
-magpie plugin add magpie-ccode       # npm, once published
+magpie plugin add ./magpie-ccode                    # a local folder
+magpie plugin add @top728272-oss/magpie-ccode       # npm, once published
 ```
 
 In the app: **Plugins -> Add plugin** -> paste the folder path or package name.

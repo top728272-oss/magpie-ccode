@@ -37,8 +37,8 @@ agent。支持多账号、区分 free/pro、在客户端按官网免费通道的
 ## 安装
 
 ```bash
-magpie plugin add ./magpie-ccode     # 本地目录
-magpie plugin add magpie-ccode       # 发布后的 npm 包
+magpie plugin add ./magpie-ccode                    # 本地目录
+magpie plugin add @top728272-oss/magpie-ccode       # 发布后的 npm 包
 ```
 
 应用内：**Plugins -> Add plugin**，粘贴目录路径或包名。
