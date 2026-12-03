@@ -1,0 +1,64 @@
+{
+  "name": "magpie-ccode",
+  "version": "0.1.0",
+  "description": "magpie provider plugin: CCode accounts (free and pro) as ccode/<model>, multi-account, site-style rate limits, usage card",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "src",
+    "icon.svg",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "ccode",
+    "magpie-plugin"
+  ],
+  "license": "MIT",
+  "author": "top728272-oss",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/top728272-oss/magpie-ccode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/top728272-oss/magpie-ccode/issues"
+  },
+  "homepage": "https://github.com/top728272-oss/magpie-ccode#readme",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "e2e": "node scripts/e2e.mjs",
+    "probe": "node scripts/probe.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "magpie": {
+    "name": "CCode",
+    "summary": {
+      "en": "Use CCode (ccode.si) models in every agent: multiple accounts, free/pro aware, free-channel rate limits, usage card.",
+      "zh": "在每个 agent 里使用 CCode (ccode.si) 模型：多账号、区分 free/pro、按官网规则限流、用量卡片。"
+    },
+    "options": {
+      "lang": "auto",
+      "defaultAccount": "",
+      "pool": "off",
+      "usageTtlSeconds": 60,
+      "catalogTtlSeconds": 60,
+      "debug": false
+    },
+    "maxConcurrency": 4,
+    "icon": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4gPGRlZnM+IDxsaW5lYXJHcmFkaWVudCBpZD0iY2NvZGUiIHgxPSI2IiB5MT0iNiIgeDI9IjU4IiB5Mj0iNTgiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4gPHN0b3Agc3RvcC1jb2xvcj0iIzIyRDNFRSIgLz4gPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjM2NkYxIiAvPiA8L2xpbmVhckdyYWRpZW50PiA8L2RlZnM+IDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE2IiBmaWxsPSIjMEIxMDIwIiAvPiA8cmVjdCB4PSIyLjc1IiB5PSIyLjc1IiB3aWR0aD0iNTguNSIgaGVpZ2h0PSI1OC41IiByeD0iMTUuMjUiIHN0cm9rZT0idXJsKCNjY29kZSkiIHN0cm9rZS13aWR0aD0iMS41IiBvcGFjaXR5PSIwLjkiIC8+IDxwYXRoIGQ9Ik0yNS41IDIxLjUgTDE2LjUgMzIgTDI1LjUgNDIuNSIgc3Ryb2tlPSJ1cmwoI2Njb2RlKSIgc3Ryb2tlLXdpZHRoPSI0LjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4gPHBhdGggZD0iTTM4LjUgMjEuNSBMNDcuNSAzMiBMMzguNSA0Mi41IiBzdHJva2U9InVybCgjY2NvZGUpIiBzdHJva2Utd2lkdGg9IjQuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiAvPiA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyLjQiIGZpbGw9IiMyMkQzRUUiIC8+IDwvc3ZnPg=="
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}
