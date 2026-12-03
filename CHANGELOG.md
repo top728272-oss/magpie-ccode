@@ -28,3 +28,5 @@
   Anthropic Messages, window and slot bursts, 429 backoff, 502 retry, 401 guard, round-robin
   rotation and both usage cards, writing JSON and Markdown artifacts.
 - Limiter window math and pool rotation unit tests.
+- Plugin icon redrawn from the site's own mark: the 16x12 pixel ghost in `#7b6cf6` with an
+  `#ada5ff` highlight, taken from `ccode.si/favicon.svg` and the site header.

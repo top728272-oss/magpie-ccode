@@ -1,13 +1,23 @@
-<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="ccode" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#22D3EE" />
-      <stop offset="1" stop-color="#6366F1" />
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="#0B1020" />
-  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="15.25" stroke="url(#ccode)" stroke-width="1.5" opacity="0.9" />
-  <path d="M25.5 21.5 L16.5 32 L25.5 42.5" stroke="url(#ccode)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M38.5 21.5 L47.5 32 L38.5 42.5" stroke="url(#ccode)" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="32" cy="32" r="2.4" fill="#22D3EE" />
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="48" viewBox="0 0 16 12" shape-rendering="crispEdges">
+  <g fill="#7b6cf6">
+    <rect x="4" y="0" width="8" height="1" />
+    <rect x="2" y="1" width="12" height="1" />
+    <rect x="1" y="2" width="14" height="2" />
+    <rect x="0" y="4" width="16" height="3" />
+    <rect x="1" y="7" width="14" height="1" />
+    <rect x="2" y="8" width="12" height="1" />
+    <rect x="1" y="9" width="2" height="2" />
+    <rect x="0" y="11" width="2" height="1" />
+    <rect x="5" y="9" width="2" height="2" />
+    <rect x="5" y="11" width="2" height="1" />
+    <rect x="9" y="9" width="2" height="2" />
+    <rect x="9" y="11" width="2" height="1" />
+    <rect x="13" y="9" width="2" height="2" />
+    <rect x="14" y="11" width="2" height="1" />
+  </g>
+  <rect x="4" y="1" width="3" height="1" fill="#ada5ff" fill-opacity="0.65" />
+  <g fill="#050407">
+    <rect x="5" y="3" width="2" height="3" />
+    <rect x="9" y="3" width="2" height="3" />
+  </g>
 </svg>
